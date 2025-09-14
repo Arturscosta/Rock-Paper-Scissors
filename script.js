@@ -1,6 +1,3 @@
-let humanScore = 0;
-let computerScore = 0;
-
 function getComputerChoice(){
     number = Math.random();
     scaledNumber = number * 100;
@@ -21,17 +18,25 @@ function getHumanChoice(){
     return lowerCaseChoice;
 }
 
-function playRound(humanChoice, computerChoice){
-    console.log("The computer picked: " + computerChoice)
-    if((computerChoice === "rock" && humanChoice === "paper") || (computerChoice === "paper" && humanChoice === "scissors") || (computerChoice === "scissors" && humanChoice === "rock")){
-        console.log("You win! " + humanChoice + " beats " + computerChoice);
-        humanScore += 1;
-    } else {
-        console.log("You lose! " + computerChoice + " beats " + humanChoice);
-        computerScore += 1;
+function playGame(){
+    let humanScore = 0;
+    let computerScore = 0;
+    function playRound(humanChoice, computerChoice){
+        console.log("The computer picked: " + computerChoice)
+        if((computerChoice === "rock" && humanChoice === "paper") || (computerChoice === "paper" && humanChoice === "scissors") || (computerChoice === "scissors" && humanChoice === "rock")){
+            console.log("You win! " + humanChoice + " beats " + computerChoice);
+            humanScore += 1;
+        } else {
+            console.log("You lose! " + computerChoice + " beats " + humanChoice);
+            computerScore += 1;
+        }
+
+        console.log("Current score: \nHuman score: " + humanScore + "\nComputer score: " + computerScore);
     }
 
-    console.log("Current score: \nHuman score: " + humanScore + "\nComputer score: " + computerScore);
+    for(let i = 0; i < 5; i++){
+        playRound(getHumanChoice(), getComputerChoice());
+    }
 }
 
-playRound(getHumanChoice(), getComputerChoice());
+playGame()
