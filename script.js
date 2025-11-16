@@ -1,42 +1,76 @@
-function getComputerChoice(){
-    number = Math.random();
-    scaledNumber = number * 100;
-    let roundedNumber = Math.round(scaledNumber);
-    let finalNumber = roundedNumber / 100;
-    if(number <= 0.33){
-        return "rock";
-    } else if(number >= 0.34 && number <= 0.66){
-        return "paper";
-    } else if(number >= 0.67 && number <= 1){
-        return "scissors";
-    }
+function getComputerChoice() {
+  number = Math.random();
+
+  if (number <= 0.33) {
+    return "rock";
+  } else if (number > 0.33 && number <= 0.66) {
+    return "paper";
+  } else if (number > 0.66 && number <= 1) {
+    return "scissors";
+  }
 }
 
-function getHumanChoice(){
-    let choice = prompt("Choose rock, paper or scissors.");
-    let lowerCaseChoice = choice.toLowerCase()
-    return lowerCaseChoice;
+function getHumanChoice() {
+  return e.target.id;
 }
 
-function playGame(){
-    let humanScore = 0;
-    let computerScore = 0;
-    function playRound(humanChoice, computerChoice){
-        console.log("The computer picked: " + computerChoice)
-        if((computerChoice === "rock" && humanChoice === "paper") || (computerChoice === "paper" && humanChoice === "scissors") || (computerChoice === "scissors" && humanChoice === "rock")){
-            console.log("You win! " + humanChoice + " beats " + computerChoice);
-            humanScore += 1;
-        } else {
-            console.log("You lose! " + computerChoice + " beats " + humanChoice);
-            computerScore += 1;
-        }
+let humanScore = 0;
+let computerScore = 0;
 
-        console.log("Current score: \nHuman score: " + humanScore + "\nComputer score: " + computerScore);
-    }
+function playRound(humanChoice, computerChoice) {
+  console.log();
+  if (
+    (computerChoice === "rock" && humanChoice === "paper") ||
+    (computerChoice === "paper" && humanChoice === "scissors") ||
+    (computerChoice === "scissors" && humanChoice === "rock")
+  ) {
+    div[0].textContent =
+      "The computer picked: " +
+      computerChoice +
+      ". You win! " +
+      humanChoice +
+      " beats " +
+      computerChoice;
+    humanScore += 1;
+  } else if (computerChoice === humanChoice) {
+    div[0].textContent = "The computer picked: " + computerChoice + ". Draw";
+  } else {
+    div[0].textContent =
+      "The computer picked: " +
+      computerChoice +
+      ". You lose! " +
+      computerChoice +
+      " beats " +
+      humanChoice;
+    computerScore += 1;
+  }
 
-    for(let i = 0; i < 5; i++){
-        playRound(getHumanChoice(), getComputerChoice());
-    }
+  div[1].textContent =
+    " Current score: \nHuman score: " +
+    humanScore +
+    " \nComputer score: " +
+    computerScore;
+
+  if (humanScore == 5) {
+    div[2].textContent = "You Win!";
+    buttons.forEach((button) => {
+      button.disabled = true;
+    });
+  } else if (computerScore == 5) {
+    div[2].textContent = "You Lose!";
+    buttons.forEach((button) => {
+      button.disabled = true;
+    });
+  }
 }
 
-playGame()
+buttons = document.querySelectorAll("button");
+
+buttons.forEach((button) => {
+  button.addEventListener("click", function (e) {
+    console.log(e.target.id);
+    playRound(e.target.id, getComputerChoice());
+  });
+});
+
+div = document.querySelectorAll("div");
